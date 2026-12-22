@@ -4,9 +4,10 @@ import com.bilet.catalog.entity.Event;
 import com.bilet.catalog.enums.EventCategory;
 import com.bilet.catalog.enums.EventStatus;
 import java.time.Instant;
+import java.util.UUID;
 
 public record EventResponseDTO(
-        Long id,
+        UUID id,
         String title,
         String description,
         EventCategory category,

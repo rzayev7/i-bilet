@@ -5,6 +5,7 @@ import com.bilet.catalog.dto.response.VenueResponseDTO;
 import com.bilet.catalog.service.VenueService;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +31,7 @@ public class VenueController {
     }
 
     @GetMapping("/{id}")
-    public VenueResponseDTO getVenue(@PathVariable Long id) {
+    public VenueResponseDTO getVenue(@PathVariable UUID id) {
         return venueService.getVenue(id);
     }
 

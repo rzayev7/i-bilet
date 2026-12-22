@@ -5,6 +5,7 @@ import com.bilet.catalog.dto.response.EventResponseDTO;
 import com.bilet.catalog.service.EventService;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +31,7 @@ public class EventController {
     }
 
     @GetMapping("/{id}")
-    public EventResponseDTO getEvent(@PathVariable Long id) {
+    public EventResponseDTO getEvent(@PathVariable UUID id) {
         return eventService.getEvent(id);
     }
 

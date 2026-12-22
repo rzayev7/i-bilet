@@ -3,12 +3,13 @@ package com.bilet.catalog.dto.response;
 import com.bilet.catalog.entity.EventSession;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.UUID;
 
 public record EventSessionResponseDTO(
-        Long id,
-        Long eventId,
+        UUID id,
+        UUID eventId,
         String eventTitle,
-        Long venueId,
+        UUID venueId,
         String venueName,
         Instant startsAt,
         Instant endsAt,

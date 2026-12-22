@@ -2,9 +2,10 @@ package com.bilet.catalog.dto.response;
 
 import com.bilet.catalog.entity.Venue;
 import java.time.Instant;
+import java.util.UUID;
 
 public record VenueResponseDTO(
-        Long id,
+        UUID id,
         String name,
         String address,
         Instant createdAt

@@ -9,8 +9,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: id
-                  type: bigint
-                  autoIncrement: true
+                  type: uuid
                   remarks: Unique session identifier
                   constraints:
                     primaryKey: true
@@ -18,7 +17,7 @@ databaseChangeLog:
                     nullable: false
               - column:
                   name: event_id
-                  type: bigint
+                  type: uuid
                   remarks: Event being performed
                   constraints:
                     nullable: false
@@ -26,7 +25,7 @@ databaseChangeLog:
                     references: events(id)
               - column:
                   name: venue_id
-                  type: bigint
+                  type: uuid
                   remarks: Venue of the session
                   constraints:
                     nullable: false

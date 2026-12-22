@@ -7,6 +7,7 @@ import com.bilet.catalog.repository.EventRepository;
 import com.bilet.catalog.service.EventService;
 import com.bilet.common.exception.ResourceNotFoundException;
 import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,7 +33,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     @Transactional(readOnly = true)
-    public EventResponseDTO getEvent(Long id) {
+    public EventResponseDTO getEvent(UUID id) {
         Event event = eventRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Event", id));
         return EventResponseDTO.from(event);
