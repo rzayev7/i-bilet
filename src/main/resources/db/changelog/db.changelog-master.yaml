@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/v-0.1/20261220-01-create-venues-table.yaml
+  - include:
+      file: db/changelog/v-0.1/20261220-02-create-events-table.yaml
+  - include:
+      file: db/changelog/v-0.1/20261220-03-create-sessions-table.yaml

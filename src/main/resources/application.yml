@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: bilet
+  profiles:
+    default: local
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - classpath:properties/application-common.yml
+      - classpath:properties/application-logging.yml
+      - classpath:properties/application-management.yml
+      - classpath:properties/application-server.yml

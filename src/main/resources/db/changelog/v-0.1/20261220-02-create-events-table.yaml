@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261220-02-create-events-table
+      author: sahib
+      changes:
+        - createTable:
+            tableName: events
+            remarks: Shows that tickets are sold for
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  remarks: Unique event identifier
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_events
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(200)
+                  remarks: Event title
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+                  remarks: Event description shown on the event page
+              - column:
+                  name: category
+                  type: varchar(20)
+                  remarks: Event category such as CONCERT or CIRCUS
+                  constraints:
+                    nullable: false
+              - column:
+                  name: poster_url
+                  type: varchar(500)
+                  remarks: Link to the poster image
+              - column:
+                  name: status
+                  type: varchar(20)
+                  remarks: Publication status (DRAFT, PUBLISHED, CANCELLED)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  remarks: Time the event was created
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  remarks: Time the event was last changed
+                  constraints:
+                    nullable: false
