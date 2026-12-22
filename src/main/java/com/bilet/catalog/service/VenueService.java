@@ -1,14 +1,14 @@
 package com.bilet.catalog.service;
 
-import com.bilet.catalog.dto.CreateVenueRequest;
-import com.bilet.catalog.dto.VenueResponse;
+import com.bilet.catalog.dto.request.CreateVenueRequestDTO;
+import com.bilet.catalog.dto.response.VenueResponseDTO;
 import java.util.List;
 
 public interface VenueService {
 
-    VenueResponse createVenue(CreateVenueRequest request);
+    VenueResponseDTO createVenue(CreateVenueRequestDTO request);
 
-    VenueResponse getVenue(Long id);
+    VenueResponseDTO getVenue(Long id);
 
-    List<VenueResponse> getVenues();
+    List<VenueResponseDTO> getVenues();
 }

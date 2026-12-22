@@ -1,7 +1,7 @@
 package com.bilet.catalog.controller;
 
-import com.bilet.catalog.dto.CreateEventRequest;
-import com.bilet.catalog.dto.EventResponse;
+import com.bilet.catalog.dto.request.CreateEventRequestDTO;
+import com.bilet.catalog.dto.response.EventResponseDTO;
 import com.bilet.catalog.service.EventService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -23,19 +23,19 @@ public class EventController {
     private final EventService eventService;
 
     @PostMapping
-    public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody CreateEventRequest request) {
-        EventResponse created = eventService.createEvent(request);
+    public ResponseEntity<EventResponseDTO> createEvent(@Valid @RequestBody CreateEventRequestDTO request) {
+        EventResponseDTO created = eventService.createEvent(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @GetMapping("/{id}")
-    public EventResponse getEvent(@PathVariable Long id) {
+    public EventResponseDTO getEvent(@PathVariable Long id) {
         return eventService.getEvent(id);
     }
 
     @GetMapping
-    public List<EventResponse> getEvents() {
+    public List<EventResponseDTO> getEvents() {
         return eventService.getEvents();
     }
 }

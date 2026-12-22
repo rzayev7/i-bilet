@@ -1,11 +1,11 @@
-package com.bilet.catalog.dto;
+package com.bilet.catalog.dto.request;
 
 import com.bilet.catalog.enums.EventCategory;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public record CreateEventRequest(
+public record CreateEventRequestDTO(
 
         @NotBlank
         @Size(max = 200)

@@ -1,12 +1,12 @@
-package com.bilet.catalog.dto;
+package com.bilet.catalog.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public record CreateVenueRequest(
+public record CreateVenueRequestDTO(
 
         @NotBlank
-        @Size(max = 10)
+        @Size(max = 100)
         String name,
 
         @NotBlank

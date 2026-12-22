@@ -1,11 +1,11 @@
-package com.bilet.catalog.dto;
+package com.bilet.catalog.dto.response;
 
 import com.bilet.catalog.entity.Event;
 import com.bilet.catalog.enums.EventCategory;
 import com.bilet.catalog.enums.EventStatus;
 import java.time.Instant;
 
-public record EventResponse(
+public record EventResponseDTO(
         Long id,
         String title,
         String description,
@@ -16,8 +16,8 @@ public record EventResponse(
         Instant updatedAt
 ) {
 
-    public static EventResponse from(Event event) {
-        return new EventResponse(
+    public static EventResponseDTO from(Event event) {
+        return new EventResponseDTO(
                 event.getId(),
                 event.getTitle(),
                 event.getDescription(),

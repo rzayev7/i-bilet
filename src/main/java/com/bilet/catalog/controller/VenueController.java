@@ -1,7 +1,7 @@
 package com.bilet.catalog.controller;
 
-import com.bilet.catalog.dto.CreateVenueRequest;
-import com.bilet.catalog.dto.VenueResponse;
+import com.bilet.catalog.dto.request.CreateVenueRequestDTO;
+import com.bilet.catalog.dto.response.VenueResponseDTO;
 import com.bilet.catalog.service.VenueService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -23,19 +23,19 @@ public class VenueController {
     private final VenueService venueService;
 
     @PostMapping
-    public ResponseEntity<VenueResponse> createVenue(@Valid @RequestBody CreateVenueRequest request) {
-        VenueResponse created = venueService.createVenue(request);
+    public ResponseEntity<VenueResponseDTO> createVenue(@Valid @RequestBody CreateVenueRequestDTO request) {
+        VenueResponseDTO created = venueService.createVenue(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @GetMapping("/{id}")
-    public VenueResponse getVenue(@PathVariable Long id) {
+    public VenueResponseDTO getVenue(@PathVariable Long id) {
         return venueService.getVenue(id);
     }
 
     @GetMapping
-    public List<VenueResponse> getVenues() {
+    public List<VenueResponseDTO> getVenues() {
         return venueService.getVenues();
     }
 }

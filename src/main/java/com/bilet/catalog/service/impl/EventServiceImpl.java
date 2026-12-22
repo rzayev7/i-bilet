@@ -1,7 +1,7 @@
-package com.bilet.catalog.service.Impl;
+package com.bilet.catalog.service.impl;
 
-import com.bilet.catalog.dto.CreateEventRequest;
-import com.bilet.catalog.dto.EventResponse;
+import com.bilet.catalog.dto.request.CreateEventRequestDTO;
+import com.bilet.catalog.dto.response.EventResponseDTO;
 import com.bilet.catalog.entity.Event;
 import com.bilet.catalog.repository.EventRepository;
 import com.bilet.catalog.service.EventService;
@@ -19,7 +19,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     @Transactional
-    public EventResponse createEvent(CreateEventRequest request) {
+    public EventResponseDTO createEvent(CreateEventRequestDTO request) {
         Event event = new Event();
         event.setTitle(request.title().trim());
         event.setDescription(request.description());
@@ -27,22 +27,22 @@ public class EventServiceImpl implements EventService {
         event.setPosterUrl(request.posterUrl());
 
         Event saved = eventRepository.save(event);
-        return EventResponse.from(saved);
+        return EventResponseDTO.from(saved);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public EventResponse getEvent(Long id) {
+    public EventResponseDTO getEvent(Long id) {
         Event event = eventRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Event", id));
-        return EventResponse.from(event);
+        return EventResponseDTO.from(event);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<EventResponse> getEvents() {
+    public List<EventResponseDTO> getEvents() {
         return eventRepository.findAll().stream()
-                .map(EventResponse::from)
+                .map(EventResponseDTO::from)
                 .toList();
     }
 }

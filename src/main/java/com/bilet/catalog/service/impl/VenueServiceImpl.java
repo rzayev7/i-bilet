@@ -1,7 +1,7 @@
-package com.bilet.catalog.service.Impl;
+package com.bilet.catalog.service.impl;
 
-import com.bilet.catalog.dto.CreateVenueRequest;
-import com.bilet.catalog.dto.VenueResponse;
+import com.bilet.catalog.dto.request.CreateVenueRequestDTO;
+import com.bilet.catalog.dto.response.VenueResponseDTO;
 import com.bilet.catalog.entity.Venue;
 import com.bilet.catalog.repository.VenueRepository;
 import com.bilet.catalog.service.VenueService;
@@ -19,28 +19,28 @@ public class VenueServiceImpl implements VenueService {
 
     @Override
     @Transactional
-    public VenueResponse createVenue(CreateVenueRequest request) {
+    public VenueResponseDTO createVenue(CreateVenueRequestDTO request) {
         Venue venue = new Venue();
         venue.setName(request.name().trim());
         venue.setAddress(request.address().trim());
 
         Venue saved = venueRepository.save(venue);
-        return VenueResponse.from(saved);
+        return VenueResponseDTO.from(saved);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public VenueResponse getVenue(Long id) {
+    public VenueResponseDTO getVenue(Long id) {
         Venue venue = venueRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Venue", id));
-        return VenueResponse.from(venue);
+        return VenueResponseDTO.from(venue);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<VenueResponse> getVenues() {
+    public List<VenueResponseDTO> getVenues() {
         return venueRepository.findAll().stream()
-                .map(VenueResponse::from)
+                .map(VenueResponseDTO::from)
                 .toList();
     }
 }

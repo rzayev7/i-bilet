@@ -1,17 +1,17 @@
-package com.bilet.catalog.dto;
+package com.bilet.catalog.dto.response;
 
 import com.bilet.catalog.entity.Venue;
 import java.time.Instant;
 
-public record VenueResponse(
+public record VenueResponseDTO(
         Long id,
         String name,
         String address,
         Instant createdAt
 ) {
 
-    public static VenueResponse from(Venue venue) {
-        return new VenueResponse(
+    public static VenueResponseDTO from(Venue venue) {
+        return new VenueResponseDTO(
                 venue.getId(),
                 venue.getName(),
                 venue.getAddress(),
