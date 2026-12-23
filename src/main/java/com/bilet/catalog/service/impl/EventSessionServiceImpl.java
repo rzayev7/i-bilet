@@ -12,6 +12,11 @@ import com.bilet.catalog.service.EventSessionService;
 import com.bilet.common.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import jakarta.persistence.EntityManagerFactory;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -22,8 +27,9 @@ public class EventSessionServiceImpl implements EventSessionService {
     private final EventRepository eventRepository;
     private final VenueRepository venueRepository;
 
+    private final EntityManagerFactory entityManagerFactory;
+
     @Override
-    @Transactional
     public EventSessionResponseDTO createSession(CreateEventSessionRequestDTO request) {
         Event event = eventRepository.findById(request.eventId())
                 .orElseThrow(() -> new ResourceNotFoundException("Event", request.eventId()));
@@ -40,4 +46,13 @@ public class EventSessionServiceImpl implements EventSessionService {
         EventSession saved = eventSessionRepository.save(session);
         return EventSessionResponseDTO.from(saved);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EventSessionResponseDTO> getSessions() {
+        return eventSessionRepository.findAll().stream()
+                .map(EventSessionResponseDTO::from)
+                .toList();
+    }
+
 }

@@ -11,5 +11,4 @@ public interface VenueService {
 
     VenueResponseDTO getVenue(UUID id);
 
-    List<VenueResponseDTO> getVenues();
-}
+    List<VenueResponseDTO> getVenues();}

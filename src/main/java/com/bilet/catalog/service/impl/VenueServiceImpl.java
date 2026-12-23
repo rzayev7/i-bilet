@@ -8,10 +8,9 @@ import com.bilet.catalog.service.VenueService;
 import com.bilet.common.exception.ResourceNotFoundException;
 import java.util.List;
 import java.util.UUID;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 @Service
 @RequiredArgsConstructor
 public class VenueServiceImpl implements VenueService {
@@ -19,7 +18,6 @@ public class VenueServiceImpl implements VenueService {
     private final VenueRepository venueRepository;
 
     @Override
-    @Transactional
     public VenueResponseDTO createVenue(CreateVenueRequestDTO request) {
         Venue venue = new Venue();
         venue.setName(request.name().trim());
@@ -30,7 +28,6 @@ public class VenueServiceImpl implements VenueService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public VenueResponseDTO getVenue(UUID id) {
         Venue venue = venueRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Venue", id));
@@ -38,10 +35,8 @@ public class VenueServiceImpl implements VenueService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<VenueResponseDTO> getVenues() {
         return venueRepository.findAll().stream()
                 .map(VenueResponseDTO::from)
                 .toList();
-    }
-}
+    }}

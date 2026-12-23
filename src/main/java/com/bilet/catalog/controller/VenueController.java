@@ -38,5 +38,4 @@ public class VenueController {
     @GetMapping
     public List<VenueResponseDTO> getVenues() {
         return venueService.getVenues();
-    }
-}
+    }}
