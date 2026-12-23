@@ -14,9 +14,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import jakarta.persistence.EntityManagerFactory;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -26,8 +23,6 @@ public class EventSessionServiceImpl implements EventSessionService {
     private final EventSessionRepository eventSessionRepository;
     private final EventRepository eventRepository;
     private final VenueRepository venueRepository;
-
-    private final EntityManagerFactory entityManagerFactory;
 
     @Override
     public EventSessionResponseDTO createSession(CreateEventSessionRequestDTO request) {
