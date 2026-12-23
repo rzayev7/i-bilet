@@ -12,4 +12,8 @@ public interface EventService {
     EventResponseDTO getEvent(UUID id);
 
     List<EventResponseDTO> getEvents();
+
+    EventResponseDTO publishEvent(UUID id);
+
+    EventResponseDTO cancelEvent(UUID id);
 }
